@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar solicitud — Huella en Casa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4dee4aca9fd10fa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-petrol': '#134647',
+        'brand-terracotta': '#C86446',
+        'status-confirmed-bg': '#DFF3EA',
+        'status-confirmed-fg': '#0B4631',
+        'status-pending-bg': '#FFF0D6',
+        'status-pending-fg': '#6B3F00',
+        'status-unassigned-bg': '#EAECEF',
+        'status-unassigned-fg': '#2F3742',
+        'status-alert-bg': '#FFE3DC',
+        'status-alert-fg': '#7A2210',
+        'light-primary': '#002F30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#134647',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9C4328',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE8',
+        'light-on-secondary-container': '#7D2C13',
+        'light-tertiary': '#43200D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#663C28',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF8',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF8',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F2',
+        'light-surface-container': '#EDEEEC',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE4E4',
+        'light-on-surface-variant': '#404848',
+        'light-outline': '#707978',
+        'light-outline-variant': '#C0C8C8',
+        'light-inverse-surface': '#2E3130',
+        'light-inverse-on-surface': '#F0F1EF',
+        'light-inverse-primary': '#9FCFD0',
+        'dark-primary': '#9FCFD0',
+        'dark-on-primary': '#003738',
+        'dark-primary-container': '#134647',
+        'dark-on-primary-container': '#84B3B4',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#5E1601',
+        'dark-secondary-container': '#7D2C13',
+        'dark-on-secondary-container': '#FF9B7E',
+        'dark-tertiary': '#F5B99E',
+        'dark-on-tertiary': '#4B2714',
+        'dark-tertiary-container': '#5D3521',
+        'dark-on-tertiary-container': '#D79E84',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A39',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282A2A',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#404848',
+        'dark-on-surface-variant': '#C0C8C8',
+        'dark-outline': '#8A9292',
+        'dark-outline-variant': '#404848',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2E3130',
+        'dark-inverse-primary': '#376667',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Desktop Shell Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../agenda-coordinacion/AgendaCoordinacion.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="9.5" cy="15.5" rx="3.4" ry="4.6" transform="rotate(-18 9.5 15.5)" fill="#134647"></ellipse>
+            <ellipse cx="16.2" cy="10.2" rx="3.4" ry="4.8" transform="rotate(-6 16.2 10.2)" fill="#134647"></ellipse>
+            <ellipse cx="24.2" cy="10.2" rx="3.4" ry="4.8" transform="rotate(6 24.2 10.2)" fill="#C86446"></ellipse>
+            <ellipse cx="30.8" cy="15.5" rx="3.4" ry="4.6" transform="rotate(18 30.8 15.5)" fill="#134647"></ellipse>
+            <path d="M20 15.5L9.5 23.8V32.5C9.5 33.9 10.6 35 12 35H16.8V28.5C16.8 27.6 17.5 27 18.4 27H21.6C22.5 27 23.2 27.6 23.2 28.5V35H28C29.4 35 30.5 33.9 30.5 32.5V23.8L20 15.5Z" fill="#134647"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-petrol">Huella en Casa</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Coordinación de citas</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xs">
+          <a href="../agenda-coordinacion/AgendaCoordinacion.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Agenda del día</span>
+          </a>
+          <a href="RegistrarSolicitud.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Nueva solicitud</span>
+          </a>
+          <a href="../asignar-profesional/AsignarProfesional.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Asignar profesional</span>
+          </a>
+          <a href="../respuesta-profesional/RespuestaProfesional.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-lg">Vista móvil</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Central Bogotá · Jueves 10 dic</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Gestora: Paola V.</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../agenda-coordinacion/AgendaCoordinacion.html" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline w-fit">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Volver a la agenda</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Registrar nueva solicitud</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Ingresa los datos del tutor, la mascota y la franja tentativa para pasar a asignación de profesional.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="preset-luna" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Ejemplo: Laura · Luna (Ecografía)</span>
+        </button>
+        <button type="button" id="preset-consulta" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-md">Ejemplo: Consulta general</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="solicitud-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Section 1: Tutor y Contacto -->
+      <fieldset class="flex flex-col gap-gutter-md">
+        <legend data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mb-gutter-xs">1. Tutor y contacto</legend>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nombre del tutor</span>
+            <input id="input-tutor" type="text" value="Laura Méndez" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Cédula del tutor</span>
+            <input id="input-cedula" type="text" value="1000000001" inputmode="numeric" placeholder="Ej. 1000000001" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Celular de contacto</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md" aria-hidden="true">call</span>
+              <input id="input-telefono" type="tel" value="310 482 1940" inputmode="numeric" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Section 2: Mascota y Servicio -->
+      <fieldset class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <legend data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mb-gutter-xs">2. Mascota y servicio solicitado</legend>
+        <div class="grid grid-cols-3 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nombre de la mascota</span>
+            <input id="input-mascota" type="text" value="Luna" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Especie y raza</span>
+            <select id="input-especie" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Gata · Mestiza" selected>Gata · Mestiza</option>
+              <option value="Perro · Criollo">Perro · Criollo</option>
+              <option value="Gato · Siamés">Gato · Siamés</option>
+              <option value="Perra · Golden">Perra · Golden</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Servicio</span>
+            <select id="input-servicio" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Ecografía abdominal" selected>Ecografía abdominal</option>
+              <option value="Consulta general">Consulta general</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="equipment-notice" class="rounded-md bg-light-secondary-container px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-light-on-secondary-container" aria-hidden="true">medical_services</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container">
+            <strong>Requisito automático:</strong> La ecografía exige profesional habilitado con <strong>ecógrafo portátil</strong> disponible en su ruta.
+          </p>
+        </div>
+      </fieldset>
+
+      <!-- Section 3: Domicilio, Sector y Franja -->
+      <fieldset class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+        <legend data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mb-gutter-xs">3. Domicilio, sector y franja tentativa</legend>
+        <div class="grid grid-cols-12 gap-gutter-lg">
+          <label class="col-span-6 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dirección de domicilio</span>
+            <input id="input-domicilio" type="text" value="Cra. 11 # 64-28, Apto 402" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Sector</span>
+            <select id="input-sector" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Sector Norte">Sector Norte</option>
+              <option value="Sector Chapinero" selected>Sector Chapinero</option>
+              <option value="Sector Occidente">Sector Occidente</option>
+              <option value="Sector Sur">Sector Sur</option>
+            </select>
+          </label>
+
+          <label class="col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Franja tentativa</span>
+            <select id="input-franja" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="08:00–10:00">08:00–10:00</option>
+              <option value="10:00–12:00" selected>10:00–12:00</option>
+              <option value="14:00–16:00">14:00–16:00</option>
+              <option value="16:00–18:00">16:00–18:00</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Form Actions -->
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../agenda-coordinacion/AgendaCoordinacion.html" class="px-gutter-lg py-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </a>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+          <button type="button" id="btn-save-inbox" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar en bandeja por asignar</span>
+          </button>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Guardar y asignar profesional</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'huella_en_casa_state_v1';
+      const servicioSelect = document.getElementById('input-servicio');
+      const equipmentNotice = document.getElementById('equipment-notice');
+
+      function updateNotice() {
+        const isEco = servicioSelect.value.toLowerCase().includes('ecografía');
+        equipmentNotice.style.display = isEco ? 'flex' : 'none';
+      }
+      servicioSelect.addEventListener('change', updateNotice);
+      updateNotice();
+
+      document.getElementById('preset-luna').addEventListener('click', () => {
+        document.getElementById('input-tutor').value = 'Laura Méndez';
+        document.getElementById('input-cedula').value = '1000000001';
+        document.getElementById('input-telefono').value = '310 482 1940';
+        document.getElementById('input-mascota').value = 'Luna';
+        document.getElementById('input-especie').value = 'Gata · Mestiza';
+        document.getElementById('input-servicio').value = 'Ecografía abdominal';
+        document.getElementById('input-domicilio').value = 'Cra. 11 # 64-28, Apto 402';
+        document.getElementById('input-sector').value = 'Sector Chapinero';
+        document.getElementById('input-franja').value = '10:00–12:00';
+        updateNotice();
+      });
+
+      document.getElementById('preset-consulta').addEventListener('click', () => {
+        document.getElementById('input-tutor').value = 'Carlos Mejía';
+        document.getElementById('input-cedula').value = '1032456789';
+        document.getElementById('input-telefono').value = '314 509 2218';
+        document.getElementById('input-mascota').value = 'Rocky';
+        document.getElementById('input-especie').value = 'Perro · Criollo';
+        document.getElementById('input-servicio').value = 'Consulta general';
+        document.getElementById('input-domicilio').value = 'Cll. 134 # 19-12, Casa 8';
+        document.getElementById('input-sector').value = 'Sector Norte';
+        document.getElementById('input-franja').value = '14:00–16:00';
+        updateNotice();
+      });
+
+      function saveVisit(goToAssign) {
+        const tutor = document.getElementById('input-tutor').value.trim();
+        const cedula = document.getElementById('input-cedula').value.replace(/[\.\s]/g, '').trim();
+        const telefono = document.getElementById('input-telefono').value.trim();
+        const mascota = document.getElementById('input-mascota').value.trim();
+        const especie = document.getElementById('input-especie').value;
+        const servicio = document.getElementById('input-servicio').value;
+        const domicilio = document.getElementById('input-domicilio').value.trim();
+        const sector = document.getElementById('input-sector').value;
+        const franja = document.getElementById('input-franja').value;
+        const requiereEcografo = servicio.toLowerCase().includes('ecografía');
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const state = raw ? JSON.parse(raw) : { visits: [], activeVisitId: null, slotConflict: false };
+          const nextNum = String(115 + (state.visits ? state.visits.length : 0)).padStart(4, '0');
+          const nuevaSolicitud = {
+            id: 'HC-2026-' + nextNum,
+            fecha: '10 dic 2026',
+            tutor,
+            cedula,
+            telefono,
+            mascota,
+            especie,
+            servicio,
+            requiereEcografo,
+            domicilio,
+            sector,
+            franja,
+            horaCupo: null,
+            profesional: null,
+            equipo: null,
+            estado: 'por_asignar',
+            nota: 'Solicitud recién registrada.'
+          };
+          if (!Array.isArray(state.visits)) state.visits = [];
+          state.visits.unshift(nuevaSolicitud);
+          state.activeVisitId = nuevaSolicitud.id;
+          state.slotConflict = false;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+
+        window.location.href = goToAssign
+          ? '../asignar-profesional/AsignarProfesional.html'
+          : '../agenda-coordinacion/AgendaCoordinacion.html';
+      }
+
+      document.getElementById('solicitud-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        saveVisit(true);
+      });
+
+      document.getElementById('btn-save-inbox').addEventListener('click', () => {
+        saveVisit(false);
+      });
+    })();
+  </script>
+
+
+</body></html>

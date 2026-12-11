@@ -1,0 +1,872 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de coordinación — Huella en Casa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4dee4aca9fd10fa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-petrol': '#134647',
+        'brand-terracotta': '#C86446',
+        'status-confirmed-bg': '#DFF3EA',
+        'status-confirmed-fg': '#0B4631',
+        'status-pending-bg': '#FFF0D6',
+        'status-pending-fg': '#6B3F00',
+        'status-unassigned-bg': '#EAECEF',
+        'status-unassigned-fg': '#2F3742',
+        'status-alert-bg': '#FFE3DC',
+        'status-alert-fg': '#7A2210',
+        'light-primary': '#002F30',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#134647',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9C4328',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE8',
+        'light-on-secondary-container': '#7D2C13',
+        'light-tertiary': '#43200D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#663C28',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF8',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF8',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F2',
+        'light-surface-container': '#EDEEEC',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE4E4',
+        'light-on-surface-variant': '#404848',
+        'light-outline': '#707978',
+        'light-outline-variant': '#C0C8C8',
+        'light-inverse-surface': '#2E3130',
+        'light-inverse-on-surface': '#F0F1EF',
+        'light-inverse-primary': '#9FCFD0',
+        'dark-primary': '#9FCFD0',
+        'dark-on-primary': '#003738',
+        'dark-primary-container': '#134647',
+        'dark-on-primary-container': '#84B3B4',
+        'dark-secondary': '#FFB59F',
+        'dark-on-secondary': '#5E1601',
+        'dark-secondary-container': '#7D2C13',
+        'dark-on-secondary-container': '#FF9B7E',
+        'dark-tertiary': '#F5B99E',
+        'dark-on-tertiary': '#4B2714',
+        'dark-tertiary-container': '#5D3521',
+        'dark-on-tertiary-container': '#D79E84',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A39',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282A2A',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#404848',
+        'dark-on-surface-variant': '#C0C8C8',
+        'dark-outline': '#8A9292',
+        'dark-outline-variant': '#404848',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2E3130',
+        'dark-inverse-primary': '#376667',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Desktop Shell Header -->
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="AgendaCoordinacion.html" class="flex items-center gap-gutter-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <!-- Logo: Huella con almohadilla en forma de casa, verde petróleo oscuro, un dedo terracota -->
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="9.5" cy="15.5" rx="3.4" ry="4.6" transform="rotate(-18 9.5 15.5)" fill="#134647"></ellipse>
+            <ellipse cx="16.2" cy="10.2" rx="3.4" ry="4.8" transform="rotate(-6 16.2 10.2)" fill="#134647"></ellipse>
+            <ellipse cx="24.2" cy="10.2" rx="3.4" ry="4.8" transform="rotate(6 24.2 10.2)" fill="#C86446"></ellipse>
+            <ellipse cx="30.8" cy="15.5" rx="3.4" ry="4.6" transform="rotate(18 30.8 15.5)" fill="#134647"></ellipse>
+            <path d="M20 15.5L9.5 23.8V32.5C9.5 33.9 10.6 35 12 35H16.8V28.5C16.8 27.6 17.5 27 18.4 27H21.6C22.5 27 23.2 27.6 23.2 28.5V35H28C29.4 35 30.5 33.9 30.5 32.5V23.8L20 15.5Z" fill="#134647"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-brand-petrol">Huella en Casa</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Coordinación de citas</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-xs">
+          <a href="AgendaCoordinacion.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Agenda del día</span>
+          </a>
+          <a href="../registrar-solicitud/RegistrarSolicitud.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Nueva solicitud</span>
+          </a>
+          <a href="../asignar-profesional/AsignarProfesional.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Asignar profesional</span>
+          </a>
+          <a href="../respuesta-profesional/RespuestaProfesional.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-lg">Vista móvil</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Central Bogotá · Jueves 10 dic</span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Gestora: Paola V.</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Title & Primary Action -->
+    <section class="flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Agenda de coordinación del día</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Visitas domiciliarias para perros y gatos en cuatro sectores. Monitorea aceptaciones y confirma al tutor.
+        </p>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <button id="btn-reset-demo" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Reiniciar ejemplo</span>
+        </button>
+        <a href="../registrar-solicitud/RegistrarSolicitud.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Nueva solicitud</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Buscar casos -->
+    <section aria-label="Buscar casos" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <label for="case-search-input" class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Buscar casos</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+            <input id="case-search-input" type="search" placeholder="Cédula exacta del tutor (ej. 1000000001 o 1.000.000.001) o nombre parcial de mascota (ej. Luna)" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-clear-search" type="button" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Limpiar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Results Panel (shown when query is active and not viewing detail) -->
+      <div id="search-results-panel" class="hidden flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span id="search-count-label" data-design-text-token="label-md" class="font-label text-label-md text-light-primary"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Incluye solicitudes nuevas, previas e historial</span>
+        </div>
+        <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+      </div>
+
+      <!-- Case Detail Panel (shown when user clicks Ver caso) -->
+      <div id="case-detail-panel" class="hidden flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Summary Metrics Row -->
+    <section aria-label="Resumen operativo" class="grid grid-cols-4 gap-gutter-lg items-stretch">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Visitas programadas hoy</span>
+        <span id="metric-total" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">6</span>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Por asignar</span>
+        <span id="metric-unassigned" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">2</span>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pendientes de respuesta</span>
+        <span id="metric-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-pending-fg tabular-nums">1</span>
+      </div>
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Citas confirmadas</span>
+        <span id="metric-confirmed" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-status-confirmed-fg tabular-nums">2</span>
+      </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <section aria-label="Filtros por sector y estado" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mr-gutter-xs">Sector:</span>
+        <button type="button" data-sector-filter="Todos" class="sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Todos</span>
+        </button>
+        <button type="button" data-sector-filter="Sector Norte" class="sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Sector Norte</span>
+        </button>
+        <button type="button" data-sector-filter="Sector Chapinero" class="sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Sector Chapinero</span>
+        </button>
+        <button type="button" data-sector-filter="Sector Occidente" class="sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Sector Occidente</span>
+        </button>
+        <button type="button" data-sector-filter="Sector Sur" class="sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Sector Sur</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <label for="status-filter" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Estado:</label>
+        <select id="status-filter" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option value="Todos">Todos los estados</option>
+          <option value="por_asignar">Por asignar</option>
+          <option value="pendiente_aceptacion">Pendiente de aceptación</option>
+          <option value="aceptada_profesional">Aceptada por profesional</option>
+          <option value="confirmada">Cita confirmada</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Main 12-col Split: Agenda del día (8 cols) + Bandeja por asignar (4 cols) -->
+    <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Agenda del día -->
+      <section class="col-span-8 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Agenda del día</h2>
+          <span id="agenda-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mostrando 4 visitas</span>
+        </div>
+
+        <div id="agenda-list" class="flex flex-col gap-gutter-md">
+          <!-- Rendered by JS with initial fallback -->
+        </div>
+      </section>
+
+      <!-- Right: Bandeja por asignar -->
+      <aside class="col-span-4 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Bandeja por asignar</h2>
+            <span id="inbox-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-secondary text-light-on-secondary">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+            </span>
+          </div>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Solicitudes nuevas o devueltas tras rechazo del profesional.
+        </p>
+
+        <div id="inbox-list" class="flex flex-col gap-gutter-md">
+          <!-- Rendered by JS -->
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'huella_en_casa_state_v1';
+
+      const DEFAULT_VISITS = [
+        {
+          id: 'HC-2026-0101',
+          fecha: '10 dic 2026',
+          tutor: 'Laura Méndez',
+          cedula: '1000000001',
+          telefono: '310 482 1940',
+          mascota: 'Luna',
+          especie: 'Gata · Mestiza',
+          servicio: 'Ecografía abdominal',
+          requiereEcografo: true,
+          domicilio: 'Cra. 11 # 64-28, Apto 402',
+          sector: 'Sector Chapinero',
+          franja: '10:00–12:00',
+          horaCupo: '10:30',
+          profesional: null,
+          equipo: null,
+          estado: 'por_asignar',
+          nota: 'Ayuno de 6 horas indicado a la tutora.'
+        },
+        {
+          id: 'HC-2026-0084',
+          fecha: '04 dic 2026',
+          tutor: 'Laura Méndez',
+          cedula: '1000000001',
+          telefono: '310 482 1940',
+          mascota: 'Luna',
+          especie: 'Gata · Mestiza',
+          servicio: 'Consulta general',
+          requiereEcografo: false,
+          domicilio: 'Cra. 11 # 64-28, Apto 402',
+          sector: 'Sector Chapinero',
+          franja: '14:00–16:00',
+          horaCupo: '14:30',
+          profesional: 'Dr. Andrés Pardo',
+          equipo: 'Maletín clínico estándar',
+          estado: 'confirmada',
+          nota: 'Valoración previa que derivó en solicitud de ecografía.'
+        },
+        {
+          id: 'HC-2026-0109',
+          fecha: '10 dic 2026',
+          tutor: 'Andrés Felipe Ríos',
+          cedula: '1020304050',
+          telefono: '316 901 3342',
+          mascota: 'Luna',
+          especie: 'Perra · Labrador',
+          servicio: 'Consulta general',
+          requiereEcografo: false,
+          domicilio: 'Av. Suba # 115-40, T1-204',
+          sector: 'Sector Norte',
+          franja: '16:00–18:00',
+          horaCupo: '16:30',
+          profesional: 'Dr. Felipe Gómez',
+          equipo: 'Maletín clínico estándar',
+          estado: 'confirmada',
+          nota: 'Control de piel y oídos.'
+        },
+        {
+          id: 'HC-2026-0102',
+          fecha: '10 dic 2026',
+          tutor: 'Mateo Restrepo',
+          cedula: '1014238901',
+          telefono: '315 290 4412',
+          mascota: 'Toby',
+          especie: 'Perro · Criollo',
+          servicio: 'Consulta general',
+          requiereEcografo: false,
+          domicilio: 'Cll. 127 # 18-45, Casa 4',
+          sector: 'Sector Norte',
+          franja: '08:00–10:00',
+          horaCupo: '09:00',
+          profesional: 'Dr. Felipe Gómez',
+          equipo: 'Maletín clínico',
+          estado: 'confirmada',
+          nota: 'Confirmada por WhatsApp a las 08:15.'
+        },
+        {
+          id: 'HC-2026-0103',
+          fecha: '10 dic 2026',
+          tutor: 'Carolina Duarte',
+          cedula: '52849103',
+          telefono: '301 774 8831',
+          mascota: 'Simba',
+          especie: 'Gato · Persa',
+          servicio: 'Ecografía abdominal',
+          requiereEcografo: true,
+          domicilio: 'Av. Boyacá # 24-90, T2-601',
+          sector: 'Sector Occidente',
+          franja: '10:00–12:00',
+          horaCupo: '11:30',
+          profesional: 'Dra. Camila Rojas',
+          equipo: 'Ecógrafo portátil #EP-02',
+          estado: 'pendiente_aceptacion',
+          nota: 'Cupo reservado; esperando respuesta móvil.'
+        },
+        {
+          id: 'HC-2026-0104',
+          fecha: '10 dic 2026',
+          tutor: 'Julián Torres',
+          cedula: '80194522',
+          telefono: '320 612 9045',
+          mascota: 'Milo',
+          especie: 'Perro · Beagle',
+          servicio: 'Consulta general',
+          requiereEcografo: false,
+          domicilio: 'Cra. 68 # 39 Sur-14',
+          sector: 'Sector Sur',
+          franja: '14:00–16:00',
+          horaCupo: '14:30',
+          profesional: 'Dr. Andrés Pardo',
+          equipo: 'Maletín clínico',
+          estado: 'aceptada_profesional',
+          nota: 'Profesional aceptó. Pendiente confirmar al tutor.'
+        },
+        {
+          id: 'HC-2026-0105',
+          fecha: '10 dic 2026',
+          tutor: 'Sofía Castro',
+          cedula: '1019044512',
+          telefono: '312 835 0192',
+          mascota: 'Nala',
+          especie: 'Gata · Siamés',
+          servicio: 'Consulta general',
+          requiereEcografo: false,
+          domicilio: 'Cll. 53 # 71-18, Int 3',
+          sector: 'Sector Occidente',
+          franja: '14:00–16:00',
+          horaCupo: null,
+          profesional: null,
+          equipo: null,
+          estado: 'por_asignar',
+          nota: 'Control anual y esquema de vacunación.'
+        },
+        {
+          id: 'HC-2026-0106',
+          fecha: '10 dic 2026',
+          tutor: 'Daniela Ospina',
+          cedula: '1026589014',
+          telefono: '318 409 7723',
+          mascota: 'Kira',
+          especie: 'Perra · Golden',
+          servicio: 'Ecografía abdominal',
+          requiereEcografo: true,
+          domicilio: 'Cll. 140 # 12-30, Apto 301',
+          sector: 'Sector Norte',
+          franja: '16:00–18:00',
+          horaCupo: '16:30',
+          profesional: 'Dr. Felipe Gómez',
+          equipo: 'Ecógrafo portátil #EP-01',
+          estado: 'confirmada',
+          nota: 'Confirmada con tutora.'
+        }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.visits) && parsed.visits.length > 0) {
+              const hasCedula = parsed.visits.some(v => v.cedula);
+              if (hasCedula) return parsed;
+            }
+          }
+        } catch (e) {}
+        return { visits: JSON.parse(JSON.stringify(DEFAULT_VISITS)), activeVisitId: 'HC-2026-0101', slotConflict: false };
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let currentSector = 'Todos';
+      let currentStatus = 'Todos';
+      let searchQuery = '';
+      let selectedCaseId = null;
+
+      function normalizeText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function normalizeCedula(str) {
+        return String(str || '').replace(/[\.\s-]/g, '').trim();
+      }
+
+      function isNumericQuery(q) {
+        const cleaned = normalizeCedula(q);
+        return cleaned.length > 0 && /^\d+$/.test(cleaned);
+      }
+
+      function searchCases(query) {
+        const trimmed = query.trim();
+        if (!trimmed) return [];
+        if (isNumericQuery(trimmed)) {
+          const targetCedula = normalizeCedula(trimmed);
+          return state.visits.filter(v => normalizeCedula(v.cedula) === targetCedula);
+        }
+        const targetPet = normalizeText(trimmed);
+        return state.visits.filter(v => normalizeText(v.mascota).includes(targetPet));
+      }
+
+      function getStatusBadge(estado) {
+        if (estado === 'por_asignar') {
+          return '<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-unassigned-bg text-status-unassigned-fg"><span class="material-symbols-outlined text-body-md" aria-hidden="true">assignment_late</span><span data-design-text-token="label-md" class="font-label text-label-md">Por asignar</span></span>';
+        }
+        if (estado === 'pendiente_aceptacion') {
+          return '<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-pending-bg text-status-pending-fg"><span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span><span data-design-text-token="label-md" class="font-label text-label-md">Pendiente de aceptación</span></span>';
+        }
+        if (estado === 'aceptada_profesional') {
+          return '<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_up</span><span data-design-text-token="label-md" class="font-label text-label-md">Aceptada por profesional</span></span>';
+        }
+        return '<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-status-confirmed-bg text-status-confirmed-fg"><span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span><span data-design-text-token="label-md" class="font-label text-label-md">Cita confirmada</span></span>';
+      }
+
+      function renderActionBtn(v) {
+        if (v.estado === 'por_asignar') {
+          return `<button type="button" data-action="assign" data-id="${v.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change"><span data-design-text-token="label-md" class="font-label text-label-md">Asignar profesional</span></button>`;
+        }
+        if (v.estado === 'pendiente_aceptacion') {
+          return `<button type="button" data-action="mobile" data-id="${v.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change"><span class="material-symbols-outlined text-body-md" aria-hidden="true">smartphone</span><span data-design-text-token="label-md" class="font-label text-label-md">Ver respuesta móvil</span></button>`;
+        }
+        if (v.estado === 'aceptada_profesional') {
+          return `<button type="button" data-action="confirm-tutor" data-id="${v.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change"><span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span><span data-design-text-token="label-md" class="font-label text-label-md">Registrar confirmación al tutor</span></button>`;
+        }
+        return `<span data-design-text-token="body-sm" class="font-body text-body-sm text-status-confirmed-fg">Tutor notificado</span>`;
+      }
+
+      function renderSearchSection() {
+        const clearBtn = document.getElementById('btn-clear-search');
+        const resultsPanel = document.getElementById('search-results-panel');
+        const detailPanel = document.getElementById('case-detail-panel');
+        const countLabel = document.getElementById('search-count-label');
+        const listEl = document.getElementById('search-results-list');
+
+        const hasQuery = searchQuery.trim().length > 0;
+        clearBtn.classList.toggle('hidden', !hasQuery);
+
+        if (!hasQuery && !selectedCaseId) {
+          resultsPanel.classList.add('hidden');
+          detailPanel.classList.add('hidden');
+          return;
+        }
+
+        if (selectedCaseId) {
+          const v = state.visits.find(item => item.id === selectedCaseId);
+          if (v) {
+            resultsPanel.classList.add('hidden');
+            detailPanel.classList.remove('hidden');
+            detailPanel.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="button" id="btn-back-to-results" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Volver a resultados</span>
+                </button>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">ID: ${v.id}</span>
+              </div>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">${v.mascota} · ${v.servicio}</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.especie} · Fecha: ${v.fecha || '10 dic 2026'}</p>
+                  </div>
+                  ${getStatusBadge(v.estado)}
+                </div>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                  <div>
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tutor y cédula</dt>
+                    <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${v.tutor} · <span class="font-mono text-mono-md tabular-nums">CC ${v.cedula || 'Sin registro'}</span></dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Contacto y domicilio</dt>
+                    <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${v.telefono} · ${v.domicilio} (${v.sector})</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Franja y profesional</dt>
+                    <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${v.horaCupo || v.franja} · ${v.profesional ? v.profesional + ' (' + v.equipo + ')' : 'Sin profesional asignado'}</dd>
+                  </div>
+                </dl>
+
+                <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.nota || ''}</p>
+                  ${renderActionBtn(v)}
+                </div>
+              </div>
+            `;
+            return;
+          }
+        }
+
+        detailPanel.classList.add('hidden');
+        resultsPanel.classList.remove('hidden');
+
+        const matches = searchCases(searchQuery);
+        if (matches.length === 0) {
+          countLabel.textContent = `Sin coincidencias para «${searchQuery.trim()}»`;
+          listEl.innerHTML = `
+            <div class="md:col-span-2 bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">search_off</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No encontramos casos que coincidan</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verifica la cédula exacta del tutor o prueba con parte del nombre de la mascota.</p>
+                </div>
+              </div>
+              <button type="button" data-action="clear-search" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Limpiar búsqueda</span>
+              </button>
+            </div>
+          `;
+        } else {
+          countLabel.textContent = `${matches.length} ${matches.length === 1 ? 'caso encontrado' : 'casos encontrados'} para «${searchQuery.trim()}»`;
+          listEl.innerHTML = matches.map(v => `
+            <article class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${v.mascota} · ${v.servicio}</h3>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${v.id}</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Tutor: <strong>${v.tutor}</strong> · CC <span class="font-mono tabular-nums">${v.cedula || 'N/A'}</span>
+                  </p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Fecha: ${v.fecha || '10 dic 2026'} · ${v.sector} (${v.horaCupo || v.franja})
+                  </p>
+                </div>
+                ${getStatusBadge(v.estado)}
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.especie}</span>
+                <button type="button" data-action="view-case" data-id="${v.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Ver caso</span>
+                </button>
+              </footer>
+            </article>
+          `).join('');
+        }
+      }
+
+      function render() {
+        renderSearchSection();
+
+        const visits = state.visits;
+        const unassigned = visits.filter(v => v.estado === 'por_asignar');
+        const pending = visits.filter(v => v.estado === 'pendiente_aceptacion' || v.estado === 'aceptada_profesional');
+        const confirmed = visits.filter(v => v.estado === 'confirmada');
+
+        document.getElementById('metric-total').textContent = visits.length;
+        document.getElementById('metric-unassigned').textContent = unassigned.length;
+        document.getElementById('metric-pending').textContent = pending.length;
+        document.getElementById('metric-confirmed').textContent = confirmed.length;
+        document.getElementById('inbox-badge').querySelector('span').textContent = unassigned.length;
+
+        const filteredAgenda = visits.filter(v => {
+          const sectorOk = currentSector === 'Todos' || v.sector === currentSector;
+          const statusOk = currentStatus === 'Todos' || v.estado === currentStatus;
+          return sectorOk && statusOk;
+        });
+
+        document.getElementById('agenda-count-label').textContent = 'Mostrando ' + filteredAgenda.length + ' visitas';
+
+        const agendaEl = document.getElementById('agenda-list');
+        if (filteredAgenda.length === 0) {
+          agendaEl.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No hay visitas que coincidan con los filtros seleccionados.</p></div>';
+        } else {
+          agendaEl.innerHTML = filteredAgenda.map(v => {
+            return `
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <div class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-center min-w-20">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums block">${v.horaCupo || v.franja}</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant block">${v.horaCupo ? 'Cupo' : 'Tentativa'}</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <div class="flex flex-wrap items-center gap-gutter-sm">
+                        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${v.mascota} · ${v.servicio}</h3>
+                        <span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">${v.sector}</span>
+                      </div>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                        Tutor: ${v.tutor} (CC ${v.cedula || 'N/A'} · ${v.telefono}) · ${v.domicilio}
+                      </p>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                        ${v.profesional ? 'Profesional: ' + v.profesional + ' · ' + v.equipo : v.nota}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end gap-gutter-sm">
+                    ${getStatusBadge(v.estado)}
+                  </div>
+                </div>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.especie}${v.requiereEcografo ? ' · Requiere ecógrafo portátil' : ''}</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" data-action="view-case" data-id="${v.id}" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Ver caso</span>
+                    </button>
+                    ${renderActionBtn(v)}
+                  </div>
+                </footer>
+              </article>
+            `;
+          }).join('');
+        }
+
+        const inboxEl = document.getElementById('inbox-list');
+        const filteredInbox = unassigned.filter(v => currentSector === 'Todos' || v.sector === currentSector);
+        if (filteredInbox.length === 0) {
+          inboxEl.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg"><p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">No hay solicitudes pendientes en esta vista.</p></div>';
+        } else {
+          inboxEl.innerHTML = filteredInbox.map(v => `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${v.mascota} · ${v.servicio}</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.tutor} · ${v.sector}</p>
+                </div>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${v.franja}</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${v.domicilio}</p>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">${v.requiereEcografo ? 'Ecógrafo portátil' : 'Equipo estándar'}</span>
+                <button type="button" data-action="assign" data-id="${v.id}" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Asignar</span>
+                </button>
+              </footer>
+            </article>
+          `).join('');
+        }
+      }
+
+      const searchInput = document.getElementById('case-search-input');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        selectedCaseId = null;
+        renderSearchSection();
+      });
+
+      function clearSearch() {
+        searchQuery = '';
+        selectedCaseId = null;
+        searchInput.value = '';
+        renderSearchSection();
+      }
+
+      document.getElementById('btn-clear-search').addEventListener('click', clearSearch);
+
+      document.querySelectorAll('.sector-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSector = btn.getAttribute('data-sector-filter');
+          document.querySelectorAll('.sector-chip').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+              : 'sector-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('status-filter').addEventListener('change', (e) => {
+        currentStatus = e.target.value;
+        render();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#btn-back-to-results')) {
+          selectedCaseId = null;
+          renderSearchSection();
+          return;
+        }
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'clear-search') {
+          clearSearch();
+        } else if (action === 'view-case') {
+          selectedCaseId = id;
+          renderSearchSection();
+        } else if (action === 'assign') {
+          state.activeVisitId = id;
+          state.slotConflict = false;
+          saveState(state);
+          window.location.href = '../asignar-profesional/AsignarProfesional.html';
+        } else if (action === 'mobile') {
+          state.activeVisitId = id;
+          saveState(state);
+          window.location.href = '../respuesta-profesional/RespuestaProfesional.html';
+        } else if (action === 'confirm-tutor') {
+          const visit = state.visits.find(v => v.id === id);
+          if (visit) {
+            visit.estado = 'confirmada';
+            visit.nota = 'Confirmación enviada al tutor por WhatsApp.';
+            saveState(state);
+            render();
+          }
+        }
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', () => {
+        state = { visits: JSON.parse(JSON.stringify(DEFAULT_VISITS)), activeVisitId: 'HC-2026-0101', slotConflict: false };
+        clearSearch();
+        saveState(state);
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
