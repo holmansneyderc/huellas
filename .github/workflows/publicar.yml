@@ -1,4 +1,4 @@
-name: Validar y publicar Huellas
+name: Huellas en Firebase Hosting
 
 on:
   pull_request:
@@ -9,6 +9,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: huellas-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validar:
@@ -24,41 +28,50 @@ jobs:
       - run: npm test
         env:
           CHROME_PATH: /usr/bin/google-chrome
-      - name: Compilar
-        env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-        run: |
-          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
-            : "${VITE_SUPABASE_URL:?Configura la URL de Supabase en GitHub}"
-            : "${VITE_SUPABASE_ANON_KEY:?Configura la clave pública de Supabase en GitHub}"
-          fi
-          npm run build
-      - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main'
-        with:
-          name: huellas-web
-          path: dist/
-          if-no-files-found: error
 
   publicar:
     needs: validar
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.actor != 'dependabot[bot]') ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    concurrency: publicar-huellas
+    # Los dos secretos de Supabase pertenecen a este entorno de GitHub.
+    environment: VITE_SUPABASE_URL
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: huellas-web
-          path: dist
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Publicar en Netlify
+          cache: npm
+      - run: npm ci
+      - name: Compilar con Supabase
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
-          : "${NETLIFY_AUTH_TOKEN:?Configura el token de Netlify en GitHub}"
-          : "${NETLIFY_SITE_ID:?Configura el identificador del sitio en GitHub}"
-          npx --yes netlify-cli@27.29.0 deploy --prod --no-build --dir dist --site "$NETLIFY_SITE_ID"
+          : "${VITE_SUPABASE_URL:?Falta VITE_SUPABASE_URL en GitHub}"
+          : "${VITE_SUPABASE_ANON_KEY:?Falta VITE_SUPABASE_ANON_KEY en GitHub}"
+          npm run build
+      - name: Vista previa del pull request
+        if: github.event_name == 'pull_request'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HUELLAS_2026 }}
+          projectId: huellas-2026
+          expires: 7d
+      - name: Publicar en producción
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HUELLAS_2026 }}
+          projectId: huellas-2026
+          channelId: live
