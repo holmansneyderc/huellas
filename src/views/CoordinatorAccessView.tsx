@@ -54,7 +54,7 @@ export const CoordinatorAccessView: React.FC<CoordinatorAccessViewProps> = ({
     <main className="flex-1 max-w-2xl w-full mx-auto px-page-margin py-gutter-xl">
       <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl">
         <h1 className="font-headline text-headline-lg text-light-on-surface">
-          Acceso a Huella en Casa
+          Acceso a Huella en Casa clase 16 dec
         </h1>
 
         {!isConfigured ? (
