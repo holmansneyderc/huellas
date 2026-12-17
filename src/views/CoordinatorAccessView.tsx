@@ -92,7 +92,7 @@ export const CoordinatorAccessView: React.FC<CoordinatorAccessViewProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="mt-gutter-lg flex flex-col gap-gutter-md">
             <p className="text-light-on-surface-variant">
-              {signup ? 'Usa la dirección que registró coordinación para activar tu acceso profesional.' : 'Inicia sesión con una cuenta autorizada para consultar tus visitas.'}
+              {signup ? 'Usa la dirección que registró coordinación para activar tu acceso profesional.' : 'Inicia sesión de nuevo con una cuenta autorizada para consultar tus visitas.'}
             </p>
             {notice && <p role="status">{notice}</p>}
             {signupError && <p role="alert">{signupError}</p>}
