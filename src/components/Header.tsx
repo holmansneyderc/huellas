@@ -3,10 +3,14 @@ import { AppView } from '../types';
 
 interface HeaderProps {
   currentView: AppView;
+  professional: boolean;
+  identity: string;
+  canManage: boolean;
+  onExit?: () => void;
   onNavigate: (view: AppView) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, professional, identity, canManage, onExit }) => {
   const navBtnClass = (active: boolean, withIcon = false) =>
     [
       'px-gutter-md py-gutter-sm rounded font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-120',
@@ -81,14 +85,14 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             </div>
           </button>
 
-          <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-gutter-xs">
+          {!professional && <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-gutter-xs">
             <button
               type="button"
               onClick={() => onNavigate('agenda')}
               aria-current={currentView === 'agenda' ? 'page' : undefined}
               className={navBtnClass(currentView === 'agenda')}
             >
-              Agenda del día
+              Agenda de visitas
             </button>
             <button
               type="button"
@@ -117,16 +121,21 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               </span>
               <span>Vista móvil</span>
             </button>
-          </nav>
+            {canManage && <button type="button" onClick={() => onNavigate('gestion')}
+              aria-current={currentView === 'gestion' ? 'page' : undefined}
+              className={navBtnClass(currentView === 'gestion')}>Veterinarios y cupos</button>}
+          </nav>}
         </div>
 
-        <div className="flex items-center gap-gutter-md shrink-0">
-          <span className="font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
-            Central Bogotá · Jueves 10 dic
+        <div className="flex flex-wrap min-w-0 items-center gap-gutter-md">
+          <span className="font-body text-body-sm text-light-on-surface-variant break-words">
+            {import.meta.env.VITE_SUPABASE_URL && <span>Supabase · {new URL(import.meta.env.VITE_SUPABASE_URL).hostname.split('.')[0]} · </span>}
+            Bogotá · {new Intl.DateTimeFormat('es-CO', {timeZone: 'America/Bogota', dateStyle: 'medium'}).format(new Date())}
           </span>
-          <span className="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md whitespace-nowrap">
-            Gestora: Paola V.
+          <span className="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md break-all">
+            {identity}
           </span>
+          {onExit && <button type="button" className="text-light-primary underline" onClick={onExit}>Cerrar sesión</button>}
         </div>
       </div>
     </header>
