@@ -1,60 +1,65 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  FORM_SECTORS,
-  SERVICE_OPTIONS,
   SPECIES_OPTIONS,
   TIME_SLOTS,
   normalizeCedula,
-} from '../data/seed';
-import { Visit } from '../types';
+} from '../data/visitas';
+import { loadAvailableWindows, loadIntakeCatalog } from '../data/veterinarios';
+import { NewVisitData } from '../types';
 
 interface RegistrarSolicitudViewProps {
   onCancel: () => void;
-  onSaveVisit: (visitData: Omit<Visit, 'id' | 'fecha' | 'horaCupo' | 'profesional' | 'equipo' | 'estado' | 'nota'>, goToAssign: boolean) => void;
+  onSaveVisit: (visitData: NewVisitData, goToAssign: boolean) => Promise<void>;
 }
 
 export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
   onCancel,
   onSaveVisit,
 }) => {
-  const [tutor, setTutor] = useState('Laura Méndez');
-  const [cedula, setCedula] = useState('1000000001');
-  const [telefono, setTelefono] = useState('310 482 1940');
-  const [mascota, setMascota] = useState('Luna');
-  const [especie, setEspecie] = useState('Gata · Mestiza');
-  const [servicio, setServicio] = useState('Ecografía abdominal');
-  const [domicilio, setDomicilio] = useState('Cra. 11 # 64-28, Apto 402');
-  const [sector, setSector] = useState('Sector Chapinero');
-  const [franja, setFranja] = useState('10:00–12:00');
-  const [activePreset, setActivePreset] = useState<'luna' | 'consulta'>('luna');
+  const [tutor, setTutor] = useState('');
+  const [cedula, setCedula] = useState('');
+  const [telefono, setTelefono] = useState('');
+  const [mascota, setMascota] = useState('');
+  const [especie, setEspecie] = useState('');
+  const [servicio, setServicio] = useState('');
+  const [domicilio, setDomicilio] = useState('');
+  const [sector, setSector] = useState('');
+  const [franja, setFranja] = useState('');
+  const [fechaTentativa, setFechaTentativa] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  const isEcografia = servicio.toLowerCase().includes('ecografía');
+  const [catalog, setCatalog] = useState<Awaited<ReturnType<typeof loadIntakeCatalog>> | null>(null);
+  const [catalogError, setCatalogError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let current = true;
+    setCatalogError('');
+    loadIntakeCatalog().then(result => { if (current) setCatalog(result); })
+      .catch(err => { if (current) setCatalogError(err instanceof Error ? err.message : 'No se pudo cargar el catálogo.'); });
+    return () => { current = false; };
+  }, [attempt]);
+  const [windows, setWindows] = useState<Array<{date: string; window: string}>>([]);
+  const [availabilityMessage, setAvailabilityMessage] = useState('');
+  useEffect(() => {
+    let current = true;
+    setWindows([]);
+    setAvailabilityMessage('');
+    if (!servicio || !sector) return;
+    setAvailabilityMessage('Consultando horarios…');
+    loadAvailableWindows(servicio, sector).then(result => {
+      if (!current) return;
+      setWindows(result);
+      setAvailabilityMessage(result.length ? '' : 'No hay horarios disponibles en los próximos 30 días. Puedes guardar la solicitud en la bandeja.');
+    }).catch(() => {
+      if (current) setAvailabilityMessage('No se pudieron consultar los horarios. Puedes indicar la fecha y franja solicitadas.');
+    });
+    return () => { current = false; };
+  }, [servicio, sector]);
 
-  const applyPresetLuna = () => {
-    setActivePreset('luna');
-    setTutor('Laura Méndez');
-    setCedula('1000000001');
-    setTelefono('310 482 1940');
-    setMascota('Luna');
-    setEspecie('Gata · Mestiza');
-    setServicio('Ecografía abdominal');
-    setDomicilio('Cra. 11 # 64-28, Apto 402');
-    setSector('Sector Chapinero');
-    setFranja('10:00–12:00');
-  };
-
-  const applyPresetConsulta = () => {
-    setActivePreset('consulta');
-    setTutor('Carlos Mejía');
-    setCedula('1032456789');
-    setTelefono('314 509 2218');
-    setMascota('Rocky');
-    setEspecie('Perro · Criollo');
-    setServicio('Consulta general');
-    setDomicilio('Cll. 134 # 19-12, Casa 8');
-    setSector('Sector Norte');
-    setFranja('14:00–16:00');
-  };
+  const services = catalog?.services.map(s => s.name) ?? [];
+  const sectors = catalog?.sectors.map(s => s.name) ?? [];
+  const isEcografia = !!catalog?.services.find(s => s.name === servicio)?.requiresUltrasound;
 
   const buildPayload = () => ({
     tutor: tutor.trim(),
@@ -67,17 +72,39 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
     domicilio: domicilio.trim(),
     sector,
     franja,
+    fechaTentativa,
   });
+
+  const saveVisit = async (goToAssign: boolean) => {
+    if (isSaving) return;
+    const data = buildPayload();
+    if (!data.tutor || !data.mascota || !data.domicilio || !/^\d+$/.test(data.cedula) ||
+        !/^\+?[\d\s()-]+$/.test(data.telefono) || data.telefono.replace(/\D/g, '').length < 7) {
+      setSaveError('Revisa los nombres, la dirección, la cédula numérica y el teléfono de contacto.');
+      return;
+    }
+    setIsSaving(true);
+    setSaveError(null);
+    try {
+      await onSaveVisit(data, goToAssign);
+    } catch (error) {
+      setSaveError(
+        error instanceof Error ? error.message : 'No se pudo guardar la solicitud.',
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSaveVisit(buildPayload(), true);
+    void saveVisit(true);
   };
 
   const handleSaveToInbox = () => {
     const form = document.getElementById('solicitud-form') as HTMLFormElement | null;
     if (form && !form.reportValidity()) return;
-    onSaveVisit(buildPayload(), false);
+    void saveVisit(false);
   };
 
   return (
@@ -94,45 +121,32 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
             </span>
             <span className="font-label text-label-md">Volver a la agenda</span>
           </button>
-          <h1 className="font-headline text-headline-lg text-light-on-surface">
-            Registrar nueva solicitud
-          </h1>
+          <div className="flex flex-wrap items-center gap-gutter-md">
+            <h1 className="font-headline text-headline-lg text-light-on-surface">
+              Registrar nueva solicitud
+            </h1>
+          </div>
           <p className="font-body text-body-md text-light-on-surface-variant">
             Ingresa los datos del tutor, la mascota y la franja tentativa para pasar a asignación de profesional.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-gutter-sm">
-          <button
-            type="button"
-            onClick={applyPresetLuna}
-            className={
-              activePreset === 'luna'
-                ? 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md whitespace-nowrap cursor-pointer'
-                : 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap cursor-pointer'
-            }
-          >
-            Ejemplo: Laura · Luna (Ecografía)
-          </button>
-          <button
-            type="button"
-            onClick={applyPresetConsulta}
-            className={
-              activePreset === 'consulta'
-                ? 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md whitespace-nowrap cursor-pointer'
-                : 'px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low whitespace-nowrap cursor-pointer'
-            }
-          >
-            Ejemplo: Consulta general
-          </button>
-        </div>
+
       </div>
 
       <form
         id="solicitud-form"
         onSubmit={handleSubmit}
+        aria-busy={isSaving}
         className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-xl"
       >
+        {catalogError && <p role="alert">{catalogError} <button type="button" className="underline" onClick={() => setAttempt(n => n + 1)}>Reintentar</button></p>}
+        {!catalog && !catalogError && <p role="status">Cargando sectores y servicios…</p>}
+        {saveError && (
+          <p className="rounded border border-light-error p-gutter-md text-light-error" role="alert">
+            No se pudo confirmar el guardado. {saveError}
+          </p>
+        )}
         {/* Section 1: Tutor y Contacto */}
         <fieldset className="flex flex-col gap-gutter-md">
           <legend className="font-headline text-headline-sm text-light-on-surface mb-gutter-xs">
@@ -161,7 +175,6 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
                 value={cedula}
                 onChange={(e) => setCedula(e.target.value)}
                 inputMode="numeric"
-                placeholder="Ej. 1000000001"
                 required
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
@@ -217,8 +230,12 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
               <select
                 value={especie}
                 onChange={(e) => setEspecie(e.target.value)}
+                required
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               >
+                <option value="" disabled>
+                  Selecciona especie y raza
+                </option>
                 {SPECIES_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
@@ -234,9 +251,13 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
               <select
                 value={servicio}
                 onChange={(e) => setServicio(e.target.value)}
+                required
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               >
-                {SERVICE_OPTIONS.map((opt) => (
+                <option value="" disabled>
+                  Selecciona un servicio
+                </option>
+                {services.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
@@ -266,8 +287,8 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
           <legend className="font-headline text-headline-sm text-light-on-surface mb-gutter-xs">
             3. Domicilio, sector y franja tentativa
           </legend>
-          <div className="grid grid-cols-12 gap-gutter-lg">
-            <label className="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+          <div className="grid sm:grid-cols-2 gap-gutter-md">
+            <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-light-on-surface">
                 Dirección de domicilio
               </span>
@@ -279,33 +300,64 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
             </label>
-
-            <label className="col-span-12 sm:col-span-6 md:col-span-3 flex flex-col gap-gutter-xs">
+            <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-light-on-surface">
                 Sector
               </span>
               <select
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
+                required
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               >
-                {FORM_SECTORS.map((sec) => (
+                <option value="" disabled>
+                  Selecciona un sector
+                </option>
+                {sectors.map((sec) => (
                   <option key={sec} value={sec}>
                     {sec}
                   </option>
                 ))}
               </select>
             </label>
-
-            <label className="col-span-12 sm:col-span-6 md:col-span-3 flex flex-col gap-gutter-xs">
+          </div>
+          {servicio && sector && <div className="rounded bg-light-surface-container-low p-gutter-md">
+            {windows.length > 0
+              ? <label className="flex flex-col gap-gutter-xs"><span className="font-label">Usar un horario disponible</span>
+                <select className="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm"
+                  value={windows.some(w => w.date === fechaTentativa && w.window === franja) ? fechaTentativa + '|' + franja : ''}
+                  onChange={event => { if (event.target.value) { const [date, window] = event.target.value.split('|'); setFechaTentativa(date); setFranja(window); } }}>
+                  <option value="">Selecciona fecha y franja</option>
+                  {windows.map(w => <option key={w.date+w.window} value={w.date+'|'+w.window}>{w.date} · {w.window}</option>)}
+                </select></label>
+              : <p role="status">{availabilityMessage}</p>}
+          </div>}
+          <div className="grid sm:grid-cols-2 gap-gutter-md">
+            <label className="flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-md text-light-on-surface">
+                Fecha tentativa
+              </span>
+              <input
+                type="date"
+                value={fechaTentativa}
+                onChange={(e) => setFechaTentativa(e.target.value)}
+                required
+                className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              />
+            </label>
+            <label className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-light-on-surface">
                 Franja tentativa
               </span>
               <select
                 value={franja}
                 onChange={(e) => setFranja(e.target.value)}
+                required
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               >
+                <option value="" disabled>
+                  Selecciona una franja
+                </option>
                 {TIME_SLOTS.map((slot) => (
                   <option key={slot} value={slot}>
                     {slot}
@@ -330,16 +382,22 @@ export const RegistrarSolicitudView: React.FC<RegistrarSolicitudViewProps> = ({
             <button
               type="button"
               onClick={handleSaveToInbox}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-120 whitespace-nowrap cursor-pointer"
+              disabled={isSaving}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-120 whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              <span className="font-label text-label-lg">Guardar en bandeja por asignar</span>
+              <span className="font-label text-label-lg">
+                {isSaving ? 'Guardando...' : 'Guardar en bandeja por asignar'}
+              </span>
             </button>
 
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-120 whitespace-nowrap cursor-pointer"
+              disabled={isSaving}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-120 whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              <span className="font-label text-label-lg">Guardar y asignar profesional</span>
+              <span className="font-label text-label-lg">
+                {isSaving ? 'Guardando...' : 'Guardar y asignar profesional'}
+              </span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>

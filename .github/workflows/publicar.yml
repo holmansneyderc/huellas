@@ -1,0 +1,64 @@
+name: Validar y publicar Huellas
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Compilar
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            : "${VITE_SUPABASE_URL:?Configura la URL de Supabase en GitHub}"
+            : "${VITE_SUPABASE_ANON_KEY:?Configura la clave pública de Supabase en GitHub}"
+          fi
+          npm run build
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: huellas-web
+          path: dist/
+          if-no-files-found: error
+
+  publicar:
+    needs: validar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: publicar-huellas
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: huellas-web
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Publicar en Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          : "${NETLIFY_AUTH_TOKEN:?Configura el token de Netlify en GitHub}"
+          : "${NETLIFY_SITE_ID:?Configura el identificador del sitio en GitHub}"
+          npx --yes netlify-cli@27.29.0 deploy --prod --no-build --dir dist --site "$NETLIFY_SITE_ID"

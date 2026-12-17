@@ -4,6 +4,7 @@ import { StatusBadge } from '../components/StatusBadge';
 
 interface RespuestaMovilViewProps {
   visits: Visit[];
+  professional: boolean;
   activeVisitId: string | null;
   onSelectVisit: (visitId: string) => void;
   onAcceptVisit: (visitId: string) => void;
@@ -13,6 +14,7 @@ interface RespuestaMovilViewProps {
 
 export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
   visits,
+  professional,
   activeVisitId,
   onSelectVisit,
   onAcceptVisit,
@@ -40,23 +42,23 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
             <span className="material-symbols-outlined text-body-md" aria-hidden="true">
               arrow_back
             </span>
-            <span className="font-label text-label-md">Volver a la agenda</span>
+            <span className="font-label text-label-md">{professional ? 'Actualizar visitas' : 'Volver a la agenda'}</span>
           </button>
           <h1 className="font-headline text-headline-lg text-light-on-surface">
             Vista móvil del profesional
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Simula la respuesta en campo del veterinario al recibir un cupo reservado desde coordinación.
+            Consulta las visitas asignadas y su estado.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-gutter-xl items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
         {/* Selector de visitas asignadas */}
-        <section className="col-span-12 md:col-span-5 flex flex-col gap-gutter-md">
+        <section className="min-w-0 md:col-span-5 flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-sm text-light-on-surface">
-              Notificaciones enviadas
+              Visitas asignadas
             </h2>
             <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
               {pendingVisits.length} por responder
@@ -66,7 +68,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
           {assignedVisits.length === 0 ? (
             <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                No hay visitas asignadas todavía. Asigna un profesional desde la agenda para simular su respuesta móvil.
+                No hay visitas asignadas todavía.
               </p>
             </div>
           ) : (
@@ -84,7 +86,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
                         : 'bg-light-surface-container-low border-light-outline-variant hover:bg-light-surface-container-lowest'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-gutter-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span className="font-title text-title-md text-light-on-surface">
                         {v.mascota} · {v.servicio}
                       </span>
@@ -92,7 +94,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
                         {v.horaCupo || v.franja}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-gutter-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span className="font-body text-body-sm text-light-on-surface-variant">
                         {v.profesional}
                       </span>
@@ -106,7 +108,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
         </section>
 
         {/* Simulador de pantalla móvil */}
-        <section className="col-span-12 md:col-span-7 flex justify-center">
+        <section className="min-w-0 md:col-span-7 flex justify-center">
           <div className="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden">
             {/* Mobile App Top Bar */}
             <div className="bg-brand-petrol text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between">
@@ -121,7 +123,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
                   </span>
                 </div>
               </div>
-              <span className="font-mono text-label-md tabular-nums">10 dic</span>
+              <span className="font-mono text-label-md tabular-nums">{selectedVisit?.fecha}</span>
             </div>
 
             {!selectedVisit ? (
@@ -138,7 +140,7 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
               </div>
             ) : (
               <div className="p-gutter-lg flex flex-col gap-gutter-lg">
-                <div className="flex items-center justify-between gap-gutter-sm">
+                <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                   <span className="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
                     {selectedVisit.id}
                   </span>
@@ -203,8 +205,9 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
                   </p>
                 )}
 
-                {selectedVisit.estado === 'pendiente_aceptacion' ? (
+                {selectedVisit.estado === 'pendiente_aceptacion' && (professional || selectedVisit.professionalHasAccount === false) ? (
                   <div className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                    {!professional && <p className="text-body-sm">Registra la respuesta que te comunicó el veterinario.</p>}
                     <button
                       type="button"
                       onClick={() => onAcceptVisit(selectedVisit.id)}
@@ -231,14 +234,14 @@ export const RespuestaMovilView: React.FC<RespuestaMovilViewProps> = ({
                     <span className="font-body text-body-sm text-status-confirmed-fg">
                       {selectedVisit.estado === 'aceptada_profesional'
                         ? 'Respuesta enviada a coordinación.'
-                        : 'Visita confirmada con el tutor.'}
+                        : selectedVisit.estado === 'confirmada' ? 'Visita confirmada con el tutor.' : 'Pendiente de respuesta del profesional.'}
                     </span>
                     <button
                       type="button"
                       onClick={onGoToAgenda}
                       className="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer"
                     >
-                      Ver en agenda
+                      {professional ? 'Actualizar visitas' : 'Ver en agenda'}
                     </button>
                   </div>
                 )}

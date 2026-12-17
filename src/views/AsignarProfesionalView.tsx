@@ -1,14 +1,13 @@
 import React from 'react';
-import { PROFESSIONALS } from '../data/seed';
 import { Professional, Visit } from '../types';
 import { StatusBadge } from '../components/StatusBadge';
 
 interface AsignarProfesionalViewProps {
   visits: Visit[];
   activeVisitId: string | null;
-  slotConflict: boolean;
+  professionals: Professional[];
+  loading: boolean;
   onSelectVisit: (visitId: string) => void;
-  onToggleConflict: () => void;
   onReserveSlot: (visitId: string, prof: Professional, hora: string) => void;
   onGoToAgenda: () => void;
   onGoToMobile: () => void;
@@ -17,9 +16,9 @@ interface AsignarProfesionalViewProps {
 export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
   visits,
   activeVisitId,
-  slotConflict,
+  professionals,
+  loading,
   onSelectVisit,
-  onToggleConflict,
   onReserveSlot,
   onGoToAgenda,
   onGoToMobile,
@@ -73,44 +72,7 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleConflict}
-          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary hover:bg-light-secondary-container transition-colors duration-120 whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            sync_problem
-          </span>
-          <span className="font-label text-label-md">
-            Simular cupo tomado por otra gestora
-          </span>
-        </button>
       </div>
-
-      {/* Conflict Alert Banner */}
-      {slotConflict && (
-        <div
-          className="rounded-md bg-status-alert-bg border border-light-secondary px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md"
-          role="alert"
-        >
-          <div className="flex items-start gap-gutter-md">
-            <span className="material-symbols-outlined text-status-alert-fg shrink-0" aria-hidden="true">
-              warning
-            </span>
-            <div className="flex flex-col gap-gutter-xs">
-              <p className="font-title text-title-md text-status-alert-fg">
-                Otra gestora acaba de tomar el cupo de las 10:30 con Dra. Camila Rojas
-              </p>
-              <p className="font-body text-body-sm text-status-alert-fg">
-                Conservamos la solicitud de {visit.mascota} intacta. Selecciona una de las alternativas disponibles abajo (11:30 con Dra. Camila Rojas o 11:00 con Dr. Felipe Gómez).
-              </p>
-            </div>
-          </div>
-          <span className="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-status-alert-fg font-label text-label-md whitespace-nowrap">
-            Solicitud conservada
-          </span>
-        </div>
-      )}
 
       {/* Reserved Confirmation Banner */}
       {visit.estado === 'pendiente_aceptacion' && (
@@ -127,7 +89,8 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
                 Cupo reservado ({visit.horaCupo}) · Pendiente de aceptación
               </p>
               <p className="font-body text-body-sm text-status-pending-fg">
-                Asignado a {visit.profesional} con {visit.equipo}. Ya puedes simular la respuesta en la vista móvil.
+                Asignado a {visit.profesional}{visit.equipo ? ' · ' + visit.equipo : ''}.{' '}
+                {visit.professionalHasAccount ? 'El profesional puede responder desde su cuenta.' : 'Coordinación puede registrar su respuesta.'}
               </p>
             </div>
           </div>
@@ -144,7 +107,7 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
               onClick={onGoToMobile}
               className="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container whitespace-nowrap cursor-pointer"
             >
-              Abrir respuesta móvil
+              {visit.professionalHasAccount ? 'Abrir respuesta móvil' : 'Registrar respuesta'}
             </button>
           </div>
         </div>
@@ -221,7 +184,7 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
             )}
           </div>
 
-          {unassignedVisits.length > 1 && (
+          {unassignedVisits.some((v) => v.id !== visit.id) && (
             <div className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
               <span className="font-label text-label-md text-light-on-surface-variant">
                 Cambiar solicitud por asignar ({unassignedVisits.length})
@@ -250,16 +213,16 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
         </aside>
 
         {/* Right: Professionals Comparison */}
-        <section className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+        {visit.estado === 'por_asignar' && <section className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-md text-light-on-surface">
             Profesionales disponibles para comparar
           </h2>
 
           <div className="flex flex-col gap-gutter-md">
-            {PROFESSIONALS.map((p) => {
+            {professionals.length === 0 && <p role="status">{loading ? 'Consultando disponibilidad…' : 'No hay cupos compatibles con esta solicitud en la franja elegida.'}</p>}
+            {professionals.map((p) => {
               const cumpleEquipo = !visit.requiereEcografo || p.tieneEcografo;
               const mismoSector = p.sectorBase === visit.sector;
-              const isCamilaTaken = slotConflict && p.id === 'camila-rojas';
 
               return (
                 <article
@@ -282,7 +245,7 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
                           </span>
                         ) : (
                           <span className="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">
-                            Otro sector ({p.sectorBase})
+                            {p.sectorBase ? 'Otro sector (' + p.sectorBase + ')' : 'Sin sector preferente'}
                           </span>
                         )}
                       </div>
@@ -312,56 +275,23 @@ export const AsignarProfesionalView: React.FC<AsignarProfesionalViewProps> = ({
 
                   <footer className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
                     <span className="font-body text-body-sm text-light-on-surface-variant">
-                      Agenda disponible hoy
+                      {visit.fecha}
                     </span>
 
-                    {!cumpleEquipo ? (
-                      <span className="font-body text-body-sm text-light-error">
-                        No habilitado para ecografía (sin ecógrafo portátil)
-                      </span>
-                    ) : isCamilaTaken ? (
-                      <div className="flex flex-wrap items-center gap-gutter-sm">
-                        <span className="px-gutter-md py-gutter-xs rounded bg-status-alert-bg text-status-alert-fg font-mono text-mono-md line-through tabular-nums">
-                          {p.cupoPrincipal} Tomado
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onReserveSlot(visit.id, p, p.cupoAlternativo)}
-                          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-120 whitespace-nowrap cursor-pointer"
-                        >
-                          <span className="font-label text-label-md">
-                            Reservar alternativa {p.cupoAlternativo}
-                          </span>
+                    <div className="flex flex-wrap gap-gutter-sm">
+                      {p.cupos?.map(hora => (
+                        <button key={hora} type="button" onClick={() => onReserveSlot(visit.id, p, hora)}
+                          className="rounded bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs">
+                          Reservar cupo {hora}
                         </button>
-                      </div>
-                    ) : (
-                      <div className="flex flex-wrap items-center gap-gutter-sm">
-                        <button
-                          type="button"
-                          onClick={() => onReserveSlot(visit.id, p, p.cupoPrincipal)}
-                          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-120 whitespace-nowrap cursor-pointer"
-                        >
-                          <span className="font-label text-label-md">
-                            Reservar cupo {p.cupoPrincipal}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onReserveSlot(visit.id, p, p.cupoAlternativo)}
-                          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-120 whitespace-nowrap cursor-pointer"
-                        >
-                          <span className="font-label text-label-md">
-                            Alternativa {p.cupoAlternativo}
-                          </span>
-                        </button>
-                      </div>
-                    )}
+                      ))}
+                    </div>
                   </footer>
                 </article>
               );
             })}
           </div>
-        </section>
+        </section>}
       </div>
     </main>
   );

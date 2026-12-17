@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { SECTORS, searchCases } from '../data/seed';
+import { searchCases } from '../data/visitas';
 import { Visit, VisitStatus } from '../types';
+import { TutorCalls } from '../components/TutorCalls';
 import { StatusBadge } from '../components/StatusBadge';
 
 interface AgendaViewProps {
   visits: Visit[];
-  onResetDemo: () => void;
+  onRefresh: () => void;
   onGoToRegister: () => void;
   onAssignVisit: (visitId: string) => void;
   onOpenMobileResponse: (visitId: string) => void;
@@ -14,7 +15,7 @@ interface AgendaViewProps {
 
 export const AgendaView: React.FC<AgendaViewProps> = ({
   visits,
-  onResetDemo,
+  onRefresh,
   onGoToRegister,
   onAssignVisit,
   onOpenMobileResponse,
@@ -25,30 +26,33 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
 
+  const [date, setDate] = useState('');
+  const datedVisits = useMemo(() => date ? visits.filter(v => v.fechaISO === date) : visits, [date, visits]);
+
   const unassigned = useMemo(
-    () => visits.filter((v) => v.estado === 'por_asignar'),
-    [visits],
+    () => datedVisits.filter((v) => v.estado === 'por_asignar'),
+    [datedVisits],
   );
   const pending = useMemo(
     () =>
-      visits.filter(
+      datedVisits.filter(
         (v) => v.estado === 'pendiente_aceptacion' || v.estado === 'aceptada_profesional',
       ),
-    [visits],
+    [datedVisits],
   );
   const confirmed = useMemo(
-    () => visits.filter((v) => v.estado === 'confirmada'),
-    [visits],
+    () => datedVisits.filter((v) => v.estado === 'confirmada'),
+    [datedVisits],
   );
 
   const filteredAgenda = useMemo(
     () =>
-      visits.filter((v) => {
+      datedVisits.filter((v) => {
         const sectorOk = currentSector === 'Todos' || v.sector === currentSector;
         const statusOk = currentStatus === 'Todos' || v.estado === currentStatus;
         return sectorOk && statusOk;
       }),
-    [visits, currentSector, currentStatus],
+    [datedVisits, currentSector, currentStatus],
   );
 
   const filteredInbox = useMemo(
@@ -76,13 +80,6 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
     setSelectedCaseId(null);
   };
 
-  const handleReset = () => {
-    clearSearch();
-    setCurrentSector('Todos');
-    setCurrentStatus('Todos');
-    onResetDemo();
-  };
-
   const renderActionButton = (v: Visit) => {
     if (v.estado === 'por_asignar') {
       return (
@@ -105,7 +102,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           <span className="material-symbols-outlined text-body-md" aria-hidden="true">
             smartphone
           </span>
-          <span className="font-label text-label-md">Ver respuesta móvil</span>
+          <span className="font-label text-label-md">{v.professionalHasAccount === false ? 'Registrar respuesta' : 'Ver respuesta móvil'}</span>
         </button>
       );
     }
@@ -125,7 +122,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
     }
     return (
       <span className="font-body text-body-sm text-status-confirmed-fg whitespace-nowrap">
-        Tutor notificado
+        Confirmación registrada
       </span>
     );
   };
@@ -136,22 +133,22 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       <section className="flex flex-wrap items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
           <h1 className="font-headline text-headline-lg text-light-on-surface">
-            Agenda de coordinación del día
+            Agenda de coordinación
           </h1>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Visitas domiciliarias para perros y gatos en cuatro sectores. Monitorea aceptaciones y confirma al tutor.
+            Visitas domiciliarias para perros y gatos. Monitorea aceptaciones y confirma al tutor.
           </p>
         </div>
         <div className="flex items-center gap-gutter-md">
           <button
             type="button"
-            onClick={handleReset}
+            onClick={onRefresh}
             className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-120 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               restart_alt
             </span>
-            <span className="font-label text-label-md">Reiniciar ejemplo</span>
+            <span className="font-label text-label-md">Actualizar agenda</span>
           </button>
           <button
             type="button"
@@ -165,6 +162,14 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           </button>
         </div>
       </section>
+
+      <div className="flex flex-wrap gap-gutter-md items-center">
+        <label className="font-label">Fecha de la agenda
+          <input type="date" value={date} onChange={e => setDate(e.target.value)}
+            className="ml-2 rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs" />
+        </label>
+        {date && <button type="button" className="text-light-primary underline" onClick={() => setDate('')}>Ver todas las fechas</button>}
+      </div>
 
       {/* Buscar casos */}
       <section
@@ -191,7 +196,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   setSearchQuery(e.target.value);
                   setSelectedCaseId(null);
                 }}
-                placeholder="Cédula exacta del tutor (ej. 1000000001 o 1.000.000.001) o nombre parcial de mascota (ej. Luna)"
+                placeholder="Folio, nombre de mascota o tutor, o cédula exacta"
                 className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary"
               />
             </div>
@@ -238,7 +243,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                     {selectedCase.mascota} · {selectedCase.servicio}
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
-                    {selectedCase.especie} · Fecha: {selectedCase.fecha || '10 dic 2026'}
+                    {selectedCase.especie} · Fecha: {selectedCase.fecha || 'Sin fecha'}
                   </p>
                 </div>
                 <StatusBadge estado={selectedCase.estado} />
@@ -283,6 +288,10 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                 </p>
                 {renderActionButton(selectedCase)}
               </div>
+              {selectedCase.responseSource === 'coordinator' && <p className="text-body-sm">
+                Respuesta del veterinario registrada por {selectedCase.responseActor || 'coordinación'}.
+              </p>}
+              <TutorCalls key={selectedCase.id} visit={selectedCase} />
             </div>
           </div>
         )}
@@ -318,7 +327,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                         No encontramos casos que coincidan
                       </p>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
-                        Verifica la cédula exacta del tutor o prueba con parte del nombre de la mascota.
+                        Verifica el folio, el nombre o la cédula del tutor.
                       </p>
                     </div>
                   </div>
@@ -351,7 +360,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                           <span className="font-mono tabular-nums">{v.cedula || 'N/A'}</span>
                         </p>
                         <p className="font-body text-body-sm text-light-on-surface-variant">
-                          Fecha: {v.fecha || '10 dic 2026'} · {v.sector} (
+                          Fecha: {v.fecha || 'Sin fecha'} · {v.sector} (
                           {v.horaCupo || v.franja})
                         </p>
                       </div>
@@ -387,10 +396,10 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
       >
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Visitas programadas hoy
+            Solicitudes registradas
           </span>
           <span className="font-headline text-headline-lg text-light-on-surface tabular-nums">
-            {visits.length}
+            {datedVisits.length}
           </span>
         </div>
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
@@ -403,7 +412,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
         </div>
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-light-on-surface-variant">
-            Pendientes de respuesta
+            Pendientes de confirmación
           </span>
           <span className="font-headline text-headline-lg text-status-pending-fg tabular-nums">
             {pending.length}
@@ -428,7 +437,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
           <span className="font-label text-label-md text-light-on-surface-variant mr-gutter-xs">
             Sector:
           </span>
-          {SECTORS.map((sector) => {
+          {['Todos', ...new Set(visits.map(v => v.sector))].map((sector) => {
             const active = currentSector === sector;
             return (
               <button
@@ -469,13 +478,13 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
         </div>
       </section>
 
-      {/* Main 12-col Split: Agenda del día (8 cols) + Bandeja por asignar (4 cols) */}
+      {/* Main 12-col Split: Agenda de visitas (8 cols) + Bandeja por asignar (4 cols) */}
       <div className="grid grid-cols-12 gap-gutter-xl items-start">
-        {/* Left: Agenda del día */}
+        {/* Left: Agenda de visitas */}
         <section className="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-md text-light-on-surface">
-              Agenda del día
+              Agenda de visitas
             </h2>
             <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
               Mostrando {filteredAgenda.length} visitas
@@ -530,7 +539,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({
                   </div>
                   <footer className="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
                     <span className="font-body text-body-sm text-light-on-surface-variant">
-                      {v.especie}
+                      {v.fecha} · {v.especie}
                       {v.requiereEcografo ? ' · Requiere ecógrafo portátil' : ''}
                     </span>
                     <div className="flex items-center gap-gutter-sm">
